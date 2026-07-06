@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             topbar.style.maxHeight = '0px';
             topbar.style.opacity = '0';
         } else {
-            topbar.style.maxHeight = '70px';
+            topbar.style.maxHeight = topbar.scrollHeight + 'px';
             topbar.style.opacity = '1';
         }
 
@@ -52,7 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('scroll', controlarTopbar);
-    window.addEventListener('resize', ajustarEspacioNavbar);
+    window.addEventListener('resize', () => {
+        cerrarMenu();
+        controlarTopbar();
+        ajustarEspacioNavbar();
+    });
 
     controlarTopbar();
     ajustarEspacioNavbar();

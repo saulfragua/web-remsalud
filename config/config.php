@@ -23,7 +23,7 @@ define('APP_VERSION', '1.0.0');
  * https://midominio.com
  */
 
-define('URL', 'http://localhost/webremsalud/public');
+define('URL', 'http://localhost/web-remsalud/public');
 define('RAIZ', dirname(__DIR__));
 define('APP', RAIZ . '/app');
 

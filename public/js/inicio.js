@@ -5,8 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const prev = document.getElementById('hero-prev');
     const next = document.getElementById('hero-next');
 
-    let indexActual = 0;
+    if (!slides.length) return;
+
+    let actual = 0;
     let intervalo = null;
+    const tiempo = 6500;
 
     function mostrarSlide(index) {
         slides.forEach((slide, i) => {
@@ -16,54 +19,70 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         dots.forEach((dot, i) => {
-            dot.classList.toggle('w-8', i === index);
+            dot.classList.toggle('w-9', i === index);
             dot.classList.toggle('w-3', i !== index);
-            dot.classList.toggle('bg-white', i === index);
-            dot.classList.toggle('bg-white/40', i !== index);
+            dot.classList.toggle('bg-[#2FB344]', i === index);
+            dot.classList.toggle('bg-white/50', i !== index);
         });
 
-        indexActual = index;
+        actual = index;
+
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
     }
 
     function siguienteSlide() {
-        mostrarSlide((indexActual + 1) % slides.length);
+        mostrarSlide((actual + 1) % slides.length);
     }
 
     function anteriorSlide() {
-        mostrarSlide((indexActual - 1 + slides.length) % slides.length);
+        mostrarSlide((actual - 1 + slides.length) % slides.length);
     }
 
-    function iniciarAutoplay() {
-        intervalo = setInterval(siguienteSlide, 5000);
+    function iniciarAutoPlay() {
+        detenerAutoPlay();
+        intervalo = setInterval(siguienteSlide, tiempo);
     }
 
-    function reiniciarAutoplay() {
-        clearInterval(intervalo);
-        iniciarAutoplay();
+    function detenerAutoPlay() {
+        if (intervalo) clearInterval(intervalo);
     }
 
     next?.addEventListener('click', () => {
         siguienteSlide();
-        reiniciarAutoplay();
+        iniciarAutoPlay();
     });
 
     prev?.addEventListener('click', () => {
         anteriorSlide();
-        reiniciarAutoplay();
+        iniciarAutoPlay();
     });
 
-    dots.forEach((dot, i) => {
+    dots.forEach((dot, index) => {
         dot.addEventListener('click', () => {
-            mostrarSlide(i);
-            reiniciarAutoplay();
+            mostrarSlide(index);
+            iniciarAutoPlay();
         });
     });
 
-    mostrarSlide(indexActual);
-    iniciarAutoplay();
+    let inicioX = 0;
 
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    document.getElementById('hero-slider')?.addEventListener('touchstart', (e) => {
+        inicioX = e.touches[0].clientX;
+    });
+
+    document.getElementById('hero-slider')?.addEventListener('touchend', (e) => {
+        const finX = e.changedTouches[0].clientX;
+        const diferencia = inicioX - finX;
+
+        if (Math.abs(diferencia) > 60) {
+            diferencia > 0 ? siguienteSlide() : anteriorSlide();
+            iniciarAutoPlay();
+        }
+    });
+
+    mostrarSlide(actual);
+    iniciarAutoPlay();
 
 });

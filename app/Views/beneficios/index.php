@@ -2,6 +2,21 @@
 
     <div class="absolute -top-32 -left-32 h-80 w-80 rounded-full bg-green-200/40 blur-3xl"></div>
     <div class="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-blue-100/40 blur-3xl"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6">
+
+    <!-- Logo Marca de Agua -->
+    <img
+        src="<?= URL ?>/img/logo.png"
+        alt="REMSALUD"
+        class="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05] select-none md:w-[550px] lg:w-[700px]">
+
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+
+        <!-- Tu contenido -->
+
+    </div>
+
+</div>
 
     <div class="relative z-10 mx-auto max-w-7xl px-6">
 
@@ -38,6 +53,21 @@
             </div>
 
             <div class="group rounded-[30px] border border-slate-100 bg-white p-8 shadow-lg transition duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div class="relative z-10 mx-auto max-w-7xl px-6">
+
+    <!-- Logo Marca de Agua -->
+    <img
+        src="<?= URL ?>/img/logo.png"
+        alt="REMSALUD"
+        class="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05] select-none md:w-[550px] lg:w-[700px]">
+
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+
+        <!-- Tu contenido -->
+
+    </div>
+
+</div>
                 <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-green-100 transition duration-300 group-hover:bg-[#11771E]">
                     <i data-lucide="users" class="h-10 w-10 text-[#11771E] group-hover:text-white"></i>
                 </div>

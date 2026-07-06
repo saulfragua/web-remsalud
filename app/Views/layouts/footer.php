@@ -3,6 +3,21 @@
     <!-- Fondos decorativos -->
     <div class="absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#2FB344]/20 blur-3xl"></div>
     <div class="absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-6">
+
+    <!-- Logo Marca de Agua -->
+    <img
+        src="<?= URL ?>/img/logo.png"
+        alt="REMSALUD"
+        class="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05] select-none md:w-[550px] lg:w-[700px]">
+
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+
+        <!-- Tu contenido -->
+
+    </div>
+
+</div>
 
     <div class="relative z-10 mx-auto max-w-7xl px-6 py-20">
 

@@ -14,6 +14,9 @@ class Controller
             die("Error: la vista {$vista} no existe.");
         }
 
-        require_once dirname(__DIR__) . "/app/Views/layouts/master.php";
+        require dirname(__DIR__) . "/app/Views/layouts/header.php";
+        require dirname(__DIR__) . "/app/Views/layouts/navbar.php";
+        require $contenido;
+        require dirname(__DIR__) . "/app/Views/layouts/footer.php";
     }
 }

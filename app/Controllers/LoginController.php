@@ -8,6 +8,6 @@ class LoginController extends Controller
 {
     public function index()
     {
-        require_once APP . "/Views/login/index.php";
+        $this->vista("login/index");
     }
 }
