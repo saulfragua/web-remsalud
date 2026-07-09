@@ -8,15 +8,12 @@ class Controller
     {
         extract($datos);
 
-        $contenido = dirname(__DIR__) . "/app/Views/{$vista}.php";
+        $contenido = APP . "/Views/{$vista}.php";
 
         if (!file_exists($contenido)) {
             die("Error: la vista {$vista} no existe.");
         }
 
-        require dirname(__DIR__) . "/app/Views/layouts/header.php";
-        require dirname(__DIR__) . "/app/Views/layouts/navbar.php";
-        require $contenido;
-        require dirname(__DIR__) . "/app/Views/layouts/footer.php";
+        require APP . "/Views/layouts/master.php";
     }
 }

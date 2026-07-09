@@ -6,12 +6,10 @@ use App\Core\Controller;
 
 class InicioController extends Controller
 {
-    public function index()
+    public function index(): void
     {
-        $this->vista('inicio/index', [
-
+        $this->vista('inicio/home', [
             'titulo' => 'Remsalud'
-
         ]);
     }
 }

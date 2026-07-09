@@ -9,6 +9,9 @@
 
     <title><?= $titulo ?? APP_NOMBRE ?></title>
 
+        <!-- Favicon -->
+    <link rel="icon" href="<?= URL ?>/img/icono.png" type="image/x-icon">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
